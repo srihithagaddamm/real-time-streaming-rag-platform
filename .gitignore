@@ -1,0 +1,42 @@
+# Environment variables (never commit real API keys!)
+.env
+.env.*
+src/.env
+!.env.example
+!frontend/.env.example
+
+# Private uploaded documents & local workspace metadata
+data/documents/
+*.code-workspace
+live_*_report.json
+
+# Python virtual environments and cache
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+
+# Local vector database & temporal SQLite storage
+chroma_db/
+*.sqlite3
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Temporary scratch scripts and logs
+scratch/
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+
+# React frontend
+frontend/node_modules/
+frontend/dist/
+

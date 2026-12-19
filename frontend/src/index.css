@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #F6F4EE;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EFECE3;
+  --sage: #71866A;
+  --sage-hover: #60735A;
+  --sage-light: #E8EEE4;
+  --terracotta: #B97860;
+  --terracotta-light: #F7ECE8;
+  --text-primary: #30332E;
+  --text-secondary: #777B72;
+  --border-color: #E5E3DA;
+  --status-success: #64836A;
+  --status-success-light: #E8EEE4;
+  --status-warning: #B97860;
+  --status-warning-light: #F7ECE8;
+  --status-error: #B65F55;
+  --status-error-light: #F8E8E6;
+  --status-info: #71899A;
+  --status-info-light: #EBF0F3;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@theme {
+  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  h2, h3, h4 {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+  }
+}
