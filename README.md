@@ -52,6 +52,59 @@ flowchart LR
 
 ---
 
+## Quick Start (Fresh Machine)
+
+### Prerequisites
+- Python **3.11+** (tested with Python 3.14)
+- Node.js **18+** and `npm`
+- Docker Desktop (optional, required only for live Apache Kafka streaming)
+- A Google AI Studio Gemini API key (`GEMINI_API_KEY`)
+
+### 1. Clone & Configure
+
+```bash
+git clone https://github.com/srihithagaddamm/real-time-streaming-rag-platform.git
+cd real-time-streaming-rag-platform
+cp .env.example .env
+# Add your real GEMINI_API_KEY to .env (never commit .env!)
+```
+
+### 2. Backend Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Frontend Setup
+
+```bash
+cd frontend
+npm ci
+npm run build   # or: npm run dev (http://localhost:5173)
+```
+
+### 4. Local Startup
+
+1. **Kafka (optional, for real-time streaming):** `docker compose up -d`
+2. **FastAPI backend:** `uvicorn api.main:app --reload --host 127.0.0.1 --port 8000` (Swagger UI: `http://127.0.0.1:8000/docs`)
+3. **React frontend:** `cd frontend && npm run dev` (`http://localhost:5173`)
+4. **Kafka consumer (required to drain pending events):** `python -m src.streaming.consumer`
+5. **File watcher (optional):** `python -m src.streaming.file_watcher`
+
+### Security & SQL Guardrails
+
+- All generated SQL is validated through **SQLGlot AST parsing** (`SELECT`-only, registered table allowlist, allowed function allowlist, max joins/subqueries/length), executed on a read-only SQLite URI (`?mode=ro`) with `PRAGMA query_only = ON`, `set_authorizer`, and timeout protection.
+- Recoverable complexity limit errors (e.g., excessive scalar subqueries) trigger **one bounded regeneration** asking Gemini for a simpler equivalent query; destructive or unauthorized SQL is **never** retried.
+
+### Licensing & Scope Note
+
+- Designed for **local execution** (no cloud deployment or paid hosting required).
+- No open-source license has been added yet; public source visibility does not automatically grant a license.
+
+---
+
 ## Original Architecture Flow
 
 ```text
